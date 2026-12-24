@@ -10,7 +10,7 @@ claims = [
     {"claim_id": "C-1003","customer": "Ravi Kumar","amount": 122000,"status": "pending"},
 ]
 
-def is_high_value(claim,limit=70000):
+def is_high_value(claim, limit=70000):
     return claim['amount'] > limit
 
 def summarize_claim(claim):
@@ -37,3 +37,7 @@ with open("claims.json") as f:
     loaded = json.load(f)
 
 print(loaded[0]["customer"])
+
+for c in claims:
+    if is_high_value(c):
+        print("High value:", summarize_claim(c))
