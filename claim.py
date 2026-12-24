@@ -19,7 +19,7 @@ print(len(claims))
 for c in claims:              
     print(f"{c['claim_id']}: {c['customer']} - Rs {c['amount']} ({c['status']})")
 
-    claims = [
+claims = [
     claim,
     {"claim_id": "C-1002","customer": "John Moe","amount": 50000,"status": "on hold"},
     {"claim_id": "C-1003","customer": "Ravi Kumar","amount": 122000,"status": "pending"},
