@@ -1,3 +1,5 @@
+import json
+
 claim = {
     "claim_id": "C-1001",
     "customer": "John Doe",
@@ -28,7 +30,7 @@ print(summarize_claim(claims[0]))
 print(summarize_claim(claims[1]))
 print(summarize_claim(claims[2]))
 
-import json
+
 
 with open("claims.json", "w") as f:
     json.dump(claims, f, indent=2)
