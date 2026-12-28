@@ -1,6 +1,14 @@
 from api import fetch_user, fetch_all_users
 from storage import save_user, print_saved_file
 
+
+def show_user(user):
+    print(f"Name: {user['name']}")
+    print(f"Email: {user['email']}")
+    print(f"City: {user['address']['city']}")
+    print(f"Company: {user['company']['name']}")
+
+
 def lookup_user():
     user_id = input("Enter a user ID (1-10): ").strip()
 
@@ -12,11 +20,11 @@ def lookup_user():
     if user is None:
         return
 
-def show_user(user_id):
+    show_user(user)
     save = input("Save to a file? (yes/no): ")
     if save.strip().lower() == "yes":
         filename = f"user_{user_id}.json"
-        save_user(user_id, filename)
+        save_user(user, filename)
         print_saved_file(filename)
 
 
