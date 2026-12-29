@@ -2,6 +2,7 @@ class Claim:
     """One insurance claim."""
 
     def __init__(self, claim_id, customer, amount, status="pending"):
+        # print("Building claim", claim_id)
         if amount < 0:
             raise ValueError("amount cannot be negative")
         self.claim_id = claim_id
