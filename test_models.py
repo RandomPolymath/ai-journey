@@ -1,5 +1,6 @@
 import pytest
 from models import Claim
+from datetime import date
 
 
 # A new claim should remember the three values it was built with.
@@ -91,3 +92,28 @@ def test_approving_one_claim_does_not_change_another():
 def test_str_shows_id_customer_amount_and_status():
     claim = Claim("C-1", "Asha", 5000)
     assert str(claim) == "C-1: Asha - Rs 5000 (pending)"
+
+    
+
+# days_open counts the calendar days between the filing date and the "today" we pass in.
+def test_days_open_counts_days():
+    claim = Claim("C-1", "Asha", 100, filed_on=date(2026, 12, 1))
+    assert claim.days_open(date(2026, 12, 31)) == 30
+
+# TODO: a claim filed today has been open 0 days.
+def test_claim_filed_today_has_been_open_zero_days():
+    # Arrange: a claim filed on the same day we pass in as "today".
+    claim = Claim("C-2", "Asha", 100, filed_on=date(2026, 12, 31))
+
+    # Act and Assert: the gap between the same two dates is 0 days.
+    assert claim.days_open(date(2026, 12, 31)) == 0
+
+# TODO: a claim created without filed_on should raise ValueError when you call days_open
+#       (use pytest.raises, like your negative amount test).
+def test_days_open_without_filing_date_raises_value_error():
+    # Arrange: no filed_on given, so it defaults to None.
+    claim = Claim("C-3", "Asha", 100)
+
+    # Act and Assert: calling days_open must raise ValueError, otherwise the test fails.
+    with pytest.raises(ValueError):
+        claim.days_open(date(2026, 12, 31))

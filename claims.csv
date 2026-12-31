@@ -1,0 +1,7 @@
+claim_id,customer,amount,status,filed_on
+C-1001,John Doe,10000,pending,2026-12-01
+C-1002,John Moe,50000,on hold,2026-12-10
+C-1003,Ravi Kumar,122000,pending,2026-12-20
+C-1004,Asha Rao,8500,approved,2026-11-15
+C-1005,Meera Nair,-300,pending,2026-12-22
+C-1006,Bad Date,4000,pending,not-a-date

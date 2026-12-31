@@ -4,3 +4,4 @@ user_*.json
 __pycache__/
 # TODO: add this line at the bottom (it stops Git tracking pytest's temporary cache):
 .pytest_cache/
+report.csv
