@@ -6,6 +6,7 @@ My learning log as I build skills toward AI engineering roles.
 - Python basics (variables, lists, dictionaries, functions)
 - Working with JSON files
 - Practice project: a small insurance-claims data tool
+- Reading and writing CSV files, working with dates, and a claims report
 
 Built with Python. Updated daily.
 
