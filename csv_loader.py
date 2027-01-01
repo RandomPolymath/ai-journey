@@ -19,9 +19,12 @@ def load_claims(path):
                     row["status"],
                     date.fromisoformat(row["filed_on"]),
                 )
-            except ValueError as error:
-                # Bad amount, negative amount, or bad date all raise ValueError.
-                skipped.append((row["claim_id"], str(error)))
+            except (ValueError, TypeError, KeyError) as error:
+                # ValueError: bad amount, negative amount or bad date.
+                # KeyError: a column is missing from the header.
+                # TypeError: a row is too short, so a value is None.
+                # row.get gives "?" instead of crashing if claim_id itself is missing.
+                skipped.append((row.get("claim_id", "?"), str(error)))
                 continue
             claims.append(claim)
     return claims, skipped

@@ -55,3 +55,42 @@ def test_load_claims_skips_a_row_with_invalid_filed_on_date(tmp_path):
     assert len(claims) == 0
     assert len(skipped) == 1
     assert skipped[0][0] == "C-3"
+
+# Explanation: the file has no filed_on column at all, so row["filed_on"] raises KeyError.
+# The loader should skip the row instead of crashing.
+def test_missing_column_is_skipped(tmp_path):
+    # Arrange: a header with only four columns.
+    file_path = tmp_path / "claims.csv"
+    file_path.write_text(
+        "claim_id,customer,amount,status\n"
+        "C-1,Asha,5000,pending\n",
+        encoding="utf-8",
+    )
+
+    # Act: load the file.
+    claims, skipped = load_claims(file_path)
+
+    # Assert: nothing loaded, and the one row was reported as skipped.
+    assert claims == []
+    assert len(skipped) == 1
+
+
+# TODO: write test_short_row_is_skipped. The header has all five columns,
+#       but the data row is just "C-2,Asha,5000" (three values).
+#       Check that claims is empty and that skipped[0][0] == "C-2".
+
+def test_short_row_is_skipped(tmp_path):
+    #Arrange
+    file_path = tmp_path / "claims.csv"
+    file_path.write_text(
+        "claim_id,customer,amount,status,filed_on\n"
+        "C-2,Asha,5000\n",
+        encoding="utf-8",
+    )
+
+    #Act
+    claims, skipped = load_claims(file_path)
+
+    #Assert
+    assert claims == []
+    assert skipped[0][0] == "C-2"
